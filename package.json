@@ -1,0 +1,11 @@
+{
+  "name": "snakes-and-ladders",
+  "version": "1.0.0",
+  "description": "Snakes and Ladders across ten Sri Lankan boards, where the snake really does swallow you. No build step, no dependencies.",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/core.test.js",
+    "simulate": "node tests/simulate.js"
+  }
+}
