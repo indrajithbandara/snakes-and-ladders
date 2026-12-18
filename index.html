@@ -10,8 +10,8 @@
 
   INTEGRATION NOTES (for indrajithbandara.is-a.dev/games/snakes-and-ladders/)
   ------------------------------------------------------------------------
-  * Everything is relative and self-contained: index.html, game.css,
-    core.js, game.js. Copy those four files into any folder and it works,
+  * Everything is relative and self-contained: index.html, game.css, core.js, links.js, personality.js,
+    game.js, modes.js. Copy those files (not pwa.js/manifest on the site) into any folder and it works,
     including straight off disk with file:// — there are no ES modules,
     no fonts and no network requests of any kind.
   * The page chrome is deliberately thin and clearly fenced. Replace or
@@ -27,6 +27,10 @@
   * core.js must load before game.js. Both are classic scripts.
 -->
 <link rel="stylesheet" href="game.css">
+<!-- standalone-only PWA: the site copy is part of the site app and must not
+     carry this manifest or service worker (see README integration notes) -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#14665c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%8D%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -61,6 +65,9 @@
       </div>
 
       <div class="player-strip" id="player-strip"></div>
+      <section id="incoming" class="session-bar" hidden aria-live="polite"></section>
+      <section id="session-bar" class="session-bar" hidden></section>
+      <section id="choice-bar" class="choice-bar" hidden></section>
 
       <div class="board-head">
         <div>
@@ -177,6 +184,16 @@
     <h2 id="boards-title" data-i18n="chooseBoard">Choose your climb</h2>
     <p class="section-note" data-i18n="chooseBoardNote">The boards get genuinely harder as you go. We simulated thousands of games on each one to make sure of it — the number on every card is the average rolls a lone player needs to finish.</p>
     <div class="board-picker" id="board-picker"></div>
+    <h2 id="different-title" data-i18n="differentShelf">Different ways to play</h2>
+    <p class="section-note" data-i18n="differentNote">Not harder — different.</p>
+    <div class="board-picker" id="different-picker"></div>
+  </section>
+
+  <section class="more-ways" id="more-ways" aria-labelledby="more-title">
+    <h2 id="more-title">More ways to climb</h2>
+    <p class="section-note" id="more-note"></p>
+    <div class="mode-tabs" id="mode-tabs" role="tablist"></div>
+    <div class="mode-panel" id="mode-panel"></div>
   </section>
 
   <section class="rules" aria-labelledby="rules-title">
@@ -200,6 +217,10 @@
 <div class="sr-only" id="announcer" aria-live="polite" aria-atomic="true"></div>
 
 <script src="core.js"></script>
+<script src="links.js"></script>
+<script src="personality.js"></script>
 <script src="game.js"></script>
+<script src="modes.js"></script>
+<script src="pwa.js"></script>
 </body>
 </html>
