@@ -1,0 +1,19 @@
+{
+  "name": "Snakes and Ladders — සර්පයෝ සහ ඉණිමං",
+  "short_name": "Snakes",
+  "description": "Sri Lankan Snakes and Ladders: daily puzzle, editor, link play and replays, with no account and no server.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6efe3",
+  "theme_color": "#14665c",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

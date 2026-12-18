@@ -24,12 +24,12 @@ open index.html            # or just double-click it
 python3 -m http.server     # if you'd rather have http://localhost:8000
 ```
 
-The game is four files — `index.html`, `game.css`, `core.js` and `game.js`, about 210 KB between them, and the browser asks for nothing else. You can drop that folder on any static host, at the root or under a subpath like `/snakes-and-ladders/`, because every path is relative.
+The game is a handful of files — `index.html`, `game.css`, `core.js` (rules), `links.js` (share and link-play protocol), `personality.js`, `game.js` (art and play) and `modes.js`, and the browser asks for nothing else. You can drop that folder on any static host, at the root or under a subpath like `/snakes-and-ladders/`, because every path is relative.
 
 The tests and the board simulations need Node 18 or newer, and nothing installed:
 
 ```sh
-npm test          # twenty rules tests, using Node's built-in test runner
+npm test          # rules, protocol and upgrade tests, using Node's built-in test runner
 npm run simulate  # board difficulty, rewrites tests/simulation-results.md
 ```
 
@@ -49,6 +49,47 @@ A few things worth knowing about, since some of them only show themselves at the
 - Animations can run at 2×, and tapping the board hurries along whatever's happening. Useful when the Site Agent is taking its time being swallowed.
 
 ![The win card over the Adam's Peak board, with confetti still falling. The Human reached 100 in 27 rolls, meeting 3 snakes and 4 ladders, and the log shows the ending: a six bounced them off 100 back to 96, then an exact four finished it while the Site Agent was still on 85. Buttons offer another game, the next board, or copying the result to share.](docs/images/win.jpg)
+
+### More ways to climb
+
+Classic stays pure luck and stays the default. Everything below is clearly
+separate, and none of it needs an account or a server.
+
+- **Different ways to play shelf** — Ladder Festival, The Snake Garden, Mist
+  over Horton Plains (snakes and ladders hide in fog until someone triggers
+  them; the screen-reader description hides the same information), First Race
+  (36 squares, any roll home wins), The Upcountry Line (121 squares with
+  station camps a snake can't send you below) and Packet Trace (routers
+  forward you on every crossing, odd rolls local, even rolls express). The
+  original ten are untouched.
+- **Board of the Day** — solo against the board, with the Site Agent
+  commentating. Everyone gets the same board and the same 48 dice pairs,
+  you choose one die from each pair, and par is solved exactly. The day turns
+  over at midnight in Colombo; past days stay playable, and practice is
+  labelled as practice.
+- **Choice mode** — two dice, you move by one. It says on the label that it
+  isn't the classic game, and the Site Agent's simple greedy rule is disclosed.
+- **Board editor** — tap-tap placement, live validation in both languages,
+  1,200 simulated games after every edit, and warnings when a ladder quietly
+  makes a game longer. Drafts can be broken; shared boards cannot.
+- **Play by link** — turn-based links for WhatsApp, no server. A link carries
+  no positions, only the board, committed dice secrets and the number of rolls,
+  and the receiving phone replays the game to check it. This is not cheat-proof,
+  and the page says so: a determined player can re-send an old link. Knowing
+  future classic dice gives no decision to make, which is why this works at all.
+- **Replays, tournaments and seasons** — finished games keep their dice and can
+  be scrubbed, stepped through and shared; The Climb, best of five and room
+  knockouts are local and say so; Avurudu and a calm Full Moon board follow Sri
+  Lanka's gazetted holiday tables, never lunar arithmetic, and degrade
+  gracefully outside them.
+
+The Site Agent also remembers things now — the same named snake twice, a
+comeback, a bounce straight into a snake's mouth. Its commentary module only
+ever sees events after a roll; a test checks it can't reach a dice source.
+
+The standalone demo is installable and works offline. The site copy belongs to
+the site's own PWA, so it deliberately doesn't register a competing service
+worker.
 
 ### Sinhala
 
